@@ -1,4 +1,6 @@
 nl:
+  SilverStripe\CMS\Controllers\CMSMain:
+    ACCESS: "Toegang to the '{title'} sectie"
   SilverStripe\CampaignAdmin\AddToCampaignHandler:
     ADD_TO_A_NEW_CAMPAIGN: 'Aan nieuwe campagne toevoegen'
     AddToCampaignAddAction: Toevoegen
@@ -35,4 +37,12 @@ nl:
     SAVEDERROR: Fout
     SAVEDUP: Opgeslagen.
   SilverStripe\CampaignAdmin\Extensions\AddToCampaignExtension:
+    ErrorItemPermissionDenied: 'Je hebt niet de benodigde rechten om {ObjectTitle} te wijzigen'
     ErrorNotFound: '{Type} is niet gevonden'
+  SilverStripe\CampaignAdmin\Extensions\CMSMainExtension:
+    ArchiveWarningWithCampaigns: 'Waarschuwing: deze pagina wordt offline gehaald en automatisch verwijderd uit de bijbehorende {NumCampaigns} voordat deze naar het archief wordt verplaatst.\n\nWeet je zeker dat je wilt doorgaan?'
+    ArchiveWarningWithChildrenAndCampaigns: 'Waarschuwing: deze pagina wordt offline gehaald en automatisch verwijderd uit de bijbehorende {NumCampaigns} voordat deze naar het archief wordt verplaatst.\n\nWeet je zeker dat je wilt doorgaan?'
+  SilverStripe\CampaignAdmin\Extensions\FileFormFactoryExtension:
+    ADDTOCAMPAIGN: 'Aan een campagne toevoegen'
+  SilverStripe\Security\Permission:
+    CMS_ACCESS_CATEGORY: 'CMS Toegang'
