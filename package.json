@@ -45,8 +45,10 @@
     "redux-thunk": "^3.1.0"
   },
   "devDependencies": {
-    "@silverstripe/eslint-config": "^2",
+    "@babel/core": "^7.23.9",
+    "@silverstripe/eslint-config": "^2.1.0",
     "@silverstripe/webpack-config": "^3",
+    "@testing-library/dom": "^10.4.0",
     "@testing-library/react": "^16.1.0",
     "babel-core": "^6.26.3",
     "babel-jest": "^29.3.0",

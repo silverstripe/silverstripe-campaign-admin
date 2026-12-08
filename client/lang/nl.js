@@ -7,6 +7,7 @@ if (typeof(ss) === 'undefined' || typeof(ss.i18n) === 'undefined') {
 } else {
   ss.i18n.addDictionary('nl', {
     "CampaignAdmin.ADDCAMPAIGN": "Campagne toevoegen",
+    "CampaignAdmin.ADDNEWCAMPAIGN": "Maak een nieuwe campagne",
     "CampaignAdmin.DELETECAMPAIGN": "Weet u zeker dat u dit record wilt verwijderen?",
     "CampaignAdmin.DRAFT": "Concept",
     "CampaignAdmin.FORBIDDEN": "Je hebt geen toegang tot deze campagne.",
