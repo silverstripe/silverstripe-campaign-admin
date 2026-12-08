@@ -47,25 +47,6 @@ const CampaignAdminList = ({
 
   const loading = Object.keys(record).length === 0;
 
-  const setBreadcrumbs = () => {
-    // Setup breadcrumbs if record is loaded
-    if (!record) {
-      return;
-    }
-
-    // Push breadcrumb
-    const breadcrumbs = [{
-      text: i18n._t('CampaignAdmin.CAMPAIGN', 'Campaigns'),
-      href: joinUrlPaths('/', sectionConfig.reactRoutePath),
-    }];
-    breadcrumbs.push({
-      text: record.Name,
-      href: joinUrlPaths('/', sectionConfig.reactRoutePath, `set/${campaignId}/show`),
-    });
-
-    breadcrumbsActions.setBreadcrumbs(breadcrumbs);
-  };
-
   const getItems = () => {
     if (record && record._embedded) {
       return record._embedded.items;
@@ -385,16 +366,26 @@ const CampaignAdminList = ({
     );
   };
 
+  // Set breadcrumbs when the campaign ID or the record name changes
   useEffect(() => {
-    setBreadcrumbs();
+    breadcrumbsActions.setBreadcrumbs([
+      {
+        text: i18n._t('CampaignAdmin.CAMPAIGN', 'Campaigns'),
+        href: joinUrlPaths('/', sectionConfig.reactRoutePath),
+      },
+      {
+        text: record.Name,
+        href: joinUrlPaths('/', sectionConfig.reactRoutePath, `set/${campaignId}/show`),
+      },
+    ]);
+  }, [campaignId, record.Name]);
+
+  useEffect(() => {
     // Only load record if not already present
     if (loading) {
       const fetchURL = itemListViewEndpoint.url.replace(/:id/, campaignId);
       recordActions
         .fetchRecord(treeClass, 'get', fetchURL)
-        .then(() => {
-          setBreadcrumbs();
-        })
         // Catch error and set Error code
         .catch((e) => {
           setError(true);
