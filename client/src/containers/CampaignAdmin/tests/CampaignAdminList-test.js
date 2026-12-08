@@ -1,7 +1,7 @@
 /* global jest, test, describe, beforeEach, it, expect */
 
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { Component as CampaignAdminList } from '../CampaignAdminList';
 
 function makeProps(obj = {}) {
@@ -428,6 +428,10 @@ test('CampaignAdminList breadcrumbs are set based on record name', () => {
   const setBreadcrumbsMock = jest.fn();
   render(
     <CampaignAdminList {...makeProps({
+      campaignId: 3,
+      sectionConfig: {
+        reactRoutePath: 'campaigns',
+      },
       breadcrumbsActions: {
         setBreadcrumbs: setBreadcrumbsMock
       },
@@ -443,7 +447,48 @@ test('CampaignAdminList breadcrumbs are set based on record name', () => {
     })}
     />
   );
-  expect(setBreadcrumbsMock).toHaveBeenCalled();
+  expect(setBreadcrumbsMock).toHaveBeenLastCalledWith([
+    { text: 'Campaigns', href: '/campaigns' },
+    { text: 'Test Campaign', href: '/campaigns/set/3/show' },
+  ]);
+});
+
+test('CampaignAdminList breadcrumbs include the record name once the record is loaded', () => {
+  const setBreadcrumbsMock = jest.fn();
+  const props = makeProps({
+    campaignId: 3,
+    breadcrumbsActions: {
+      setBreadcrumbs: setBreadcrumbsMock
+    },
+    record: {},
+    recordActions: {
+      fetchRecord: jest.fn(() => new Promise(() => {})),
+    },
+  });
+  const { rerender } = render(<CampaignAdminList {...props} />);
+  const loadedRecord = {
+    ID: 3,
+    Name: 'Loaded Campaign',
+    State: 'open',
+    placeholderGroups: [],
+    _embedded: {
+      items: []
+    }
+  };
+  rerender(<CampaignAdminList {...props} record={loadedRecord} />);
+  expect(setBreadcrumbsMock).toHaveBeenLastCalledWith([
+    { text: 'Campaigns', href: '/' },
+    { text: 'Loaded Campaign', href: '/set/3/show' },
+  ]);
+});
+
+test('CampaignAdminList passes the back button click to onBackButtonClick', () => {
+  const onBackButtonClick = jest.fn();
+  const { container } = render(
+    <CampaignAdminList {...makeProps({ onBackButtonClick })} />
+  );
+  fireEvent.click(container.querySelector('.toolbar__back-button'));
+  expect(onBackButtonClick).toHaveBeenCalled();
 });
 
 test('CampaignAdminList calls setNewItem with null on unmount', () => {
