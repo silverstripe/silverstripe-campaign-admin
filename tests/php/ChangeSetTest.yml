@@ -1,0 +1,37 @@
+SilverStripe\CampaignAdmin\Tests\ChangeSetTest\BaseObject:
+  base:
+    Foo: 1
+  base2:
+    Foo: 3
+SilverStripe\CampaignAdmin\Tests\ChangeSetTest\EndObject:
+  end1:
+    Baz: 1
+  end2:
+    Baz: 2
+SilverStripe\CampaignAdmin\Tests\ChangeSetTest\EndObjectChild:
+  endchild1:
+    Baz: 3
+    Qux: 3
+SilverStripe\CampaignAdmin\Tests\ChangeSetTest\MidObject:
+  mid1:
+    Bar: 1
+    Base: =>SilverStripe\CampaignAdmin\Tests\ChangeSetTest\BaseObject.base
+    End: =>SilverStripe\CampaignAdmin\Tests\ChangeSetTest\EndObject.end1
+  mid2:
+    Bar: 2
+    Base: =>SilverStripe\CampaignAdmin\Tests\ChangeSetTest\BaseObject.base
+    End: =>SilverStripe\CampaignAdmin\Tests\ChangeSetTest\EndObject.end2
+  mid3:
+    Base: =>SilverStripe\CampaignAdmin\Tests\ChangeSetTest\BaseObject.base2
+  mid4:
+    Bar: 3
+    Base: =>SilverStripe\CampaignAdmin\Tests\ChangeSetTest\BaseObject.base
+    End: =>SilverStripe\CampaignAdmin\Tests\ChangeSetTest\EndObject.end2
+SilverStripe\CampaignAdmin\Tests\ChangeSetTest\UnversionedObject:
+  unversioned1:
+    Title: 'object'
+    Parent: =>SilverStripe\CampaignAdmin\Tests\ChangeSetTest\MidObject.mid1
+SilverStripe\CampaignAdmin\Tests\ChangeSetTest\UnstagedObject:
+  unstaged1:
+    Title: 'object'
+    Parent: =>SilverStripe\CampaignAdmin\Tests\ChangeSetTest\MidObject.mid2

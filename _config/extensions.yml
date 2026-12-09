@@ -1,6 +1,12 @@
 ---
 Name: campaign-admin-extensions
 ---
+SilverStripe\ORM\DataObject:
+  extensions:
+    - SilverStripe\CampaignAdmin\Extensions\ArchiveExtension
+SilverStripe\Admin\Forms\UsedOnTable:
+  extensions:
+    - SilverStripe\CampaignAdmin\Extensions\UsedOnTableExtension
 SilverStripe\Assets\Shortcodes\FileLink:
   extensions:
     - SilverStripe\CampaignAdmin\Extensions\HideInCampaignsExtension

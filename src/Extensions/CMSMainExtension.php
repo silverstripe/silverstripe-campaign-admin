@@ -3,8 +3,8 @@
 namespace SilverStripe\CampaignAdmin\Extensions;
 
 use SilverStripe\Core\Extension;
-use SilverStripe\Versioned\ChangeSet;
-use SilverStripe\Versioned\ChangeSetItem;
+use SilverStripe\CampaignAdmin\ChangeSet;
+use SilverStripe\CampaignAdmin\ChangeSetItem;
 use SilverStripe\CMS\Model\SiteTree;
 use SilverStripe\ORM\DataObject;
 
