@@ -86,6 +86,11 @@ const CampaignAdmin = ({
   };
 
   const setBreadcrumbs = (view, id, breadcrumbTitle) => {
+    // CampaignAdminList sets the breadcrumbs for the show view, because it loads the record name
+    if (view === 'show') {
+      return;
+    }
+
     const { reactRoutePath } = sectionConfig;
 
     // Set root breadcrumb
@@ -94,9 +99,6 @@ const CampaignAdmin = ({
       href: joinUrlPaths('/', reactRoutePath),
     }];
     switch (view) {
-      case 'show':
-        // NOOP - Lazy loaded in CampaignAdminList.js
-        break;
       case 'edit':
         newBreadcrumbs.push({
           text: breadcrumbTitle,

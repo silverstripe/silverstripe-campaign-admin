@@ -4,6 +4,8 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import React from 'react';
 import { Component as CampaignAdmin } from '../CampaignAdmin';
 
+jest.mock('../CampaignAdminList', () => () => <div data-testid="test-campaign-admin-list" />);
+
 let mockResponse;
 
 function makeProps(obj = {}) {
@@ -283,6 +285,57 @@ test('CampaignAdmin calls setBreadcrumbs on mount', () => {
   })}
   />);
   expect(setBreadcrumbs).toHaveBeenCalled();
+});
+
+test('CampaignAdmin does not set breadcrumbs for the show view', () => {
+  const setBreadcrumbs = jest.fn();
+  render(<CampaignAdmin {...makeProps({
+    breadcrumbsActions: {
+      setBreadcrumbs
+    },
+    router: {
+      params: {
+        view: 'show',
+        id: '1'
+      },
+      navigate: jest.fn()
+    }
+  })}
+  />);
+  expect(screen.getByTestId('test-campaign-admin-list')).not.toBeNull();
+  expect(setBreadcrumbs).not.toHaveBeenCalled();
+});
+
+test('CampaignAdmin sets breadcrumbs for the edit view', () => {
+  const setBreadcrumbs = jest.fn();
+  const { sectionConfig } = makeProps();
+  render(<CampaignAdmin {...makeProps({
+    breadcrumbsActions: {
+      setBreadcrumbs
+    },
+    sectionConfig: {
+      ...sectionConfig,
+      form: {
+        ...sectionConfig.form,
+        campaignEditForm: {
+          schemaUrl: 'schemaCampaignEditForm'
+        }
+      }
+    },
+    title: 'My campaign',
+    router: {
+      params: {
+        view: 'edit',
+        id: '1'
+      },
+      navigate: jest.fn()
+    }
+  })}
+  />);
+  expect(setBreadcrumbs).toHaveBeenLastCalledWith([
+    { text: 'Campaigns', href: '/campaigns' },
+    { text: 'My campaign', href: '/campaigns/set/1/edit' },
+  ]);
 });
 
 test('CampaignAdmin handles back button click with breadcrumbs', () => {
