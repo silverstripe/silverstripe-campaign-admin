@@ -4,7 +4,6 @@
 namespace SilverStripe\CampaignAdmin;
 
 use SilverStripe\Forms\FormField;
-use SilverStripe\Versioned\ChangeSet;
 
 /**
  * Warning: Volatile API as placeholder for standard "GridField"
