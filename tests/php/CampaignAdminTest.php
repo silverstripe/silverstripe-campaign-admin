@@ -66,6 +66,79 @@ class CampaignAdminTest extends FunctionalTest
         $this->assertEquals('Corrupt database! bad data', $result['Details']);
     }
 
+    public static function provideGetChangeSetResourceHiddenItems(): array
+    {
+        return [
+            'all items shown' => [
+                'hideOwned' => false,
+                'publishFirst' => false,
+                'expectedDetails' => '3 total (3 changes)',
+                'expectedItems' => 3,
+                'expectedReferences' => 2,
+            ],
+            'owned items hidden' => [
+                'hideOwned' => true,
+                'publishFirst' => false,
+                'expectedDetails' => '1 total (1 change)',
+                'expectedItems' => 1,
+                'expectedReferences' => 0,
+            ],
+            'owned items hidden with no changes' => [
+                'hideOwned' => true,
+                'publishFirst' => true,
+                'expectedDetails' => '1 total',
+                'expectedItems' => 1,
+                'expectedReferences' => 0,
+            ],
+        ];
+    }
+
+    /**
+     * Check that getChangeSetResource() counts and links only the items shown in the campaign
+     */
+    #[DataProvider('provideGetChangeSetResourceHiddenItems')]
+    public function testGetChangeSetResourceHiddenItems(
+        bool $hideOwned,
+        bool $publishFirst,
+        string $expectedDetails,
+        int $expectedItems,
+        int $expectedReferences
+    ): void {
+        OtherObject::config()->set('hide_in_campaigns', $hideOwned);
+        $baseObject = $this->objFromFixture(BaseObject::class, 'test');
+        if ($publishFirst) {
+            $baseObject->publishRecursive();
+        }
+        $changeset = ChangeSet::create();
+        $changeset->write();
+        $changeset->addObject($baseObject);
+
+        $result = $this->callProtectedMethod(CampaignAdmin::create(), 'getChangeSetResource', [$changeset, true]);
+
+        $this->assertSame($expectedDetails, $result['Details']);
+        $this->assertCount($expectedItems, $result['_embedded']['items']);
+        $baseResource = $result['_embedded']['items'][0];
+        $this->assertSame(BaseObject::class, $baseResource['ObjectClass']);
+        $this->assertCount($expectedReferences, $baseResource['_links']['references']);
+    }
+
+    /**
+     * Check that getChangeSetResource() reads a campaign whose items are all hidden as empty
+     */
+    public function testGetChangeSetResourceAllItemsHidden(): void
+    {
+        BaseObject::config()->set('hide_in_campaigns', true);
+        OtherObject::config()->set('hide_in_campaigns', true);
+        $changeset = ChangeSet::create();
+        $changeset->write();
+        $changeset->addObject($this->objFromFixture(BaseObject::class, 'test'));
+
+        $result = $this->callProtectedMethod(CampaignAdmin::create(), 'getChangeSetResource', [$changeset, true]);
+
+        $this->assertSame('Empty', $result['Details']);
+        $this->assertSame([], $result['_embedded']['items']);
+    }
+
     /**
      * Test sync
      */

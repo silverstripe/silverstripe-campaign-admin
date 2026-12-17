@@ -312,9 +312,10 @@ class CampaignAdmin extends LeftAndMain implements PermissionProvider
                 $changeSet->sync();
             }
             $hal['PublishedLabel'] = $changeSet->getPublishedLabel() ?: '-';
-            $hal['Details'] = $changeSet->getDetails();
             $hal['canPublish'] = $changeSet->canPublish() && $changeSet->hasChanges();
 
+            $total = 0;
+            $withChanges = 0;
             foreach ($changeSet->Changes() as $changeSetItem) {
                 if (!$changeSetItem) {
                     continue;
@@ -323,8 +324,13 @@ class CampaignAdmin extends LeftAndMain implements PermissionProvider
                 $resource = $this->getChangeSetItemResource($changeSetItem);
                 if (!empty($resource)) {
                     $hal['_embedded']['items'][] = $resource;
+                    $total++;
+                    if ($changeSetItem->hasChange()) {
+                        $withChanges++;
+                    }
                 }
             }
+            $hal['Details'] = $this->getChangeSetDetails($total, $withChanges);
 
             // An unexpected data exception means that the database is corrupt
         } catch (UnexpectedDataException $e) {
@@ -339,6 +345,50 @@ class CampaignAdmin extends LeftAndMain implements PermissionProvider
     }
 
     /**
+     * Summarise the items shown in a campaign, such as "3 total (2 changes)"
+     *
+     * @param int $total - number of items shown in the campaign
+     * @param int $withChanges - number of those items with changes to publish
+     * @return string
+     */
+    private function getChangeSetDetails(int $total, int $withChanges): string
+    {
+        if ($total === 0) {
+            return _t(ChangeSet::class . '.EMPTY', 'Empty');
+        }
+
+        $totalText = _t(
+            ChangeSet::class . '.ITEMS_TOTAL',
+            '1 total|{count} total',
+            ['count' => $total]
+        );
+        if ($withChanges === 0) {
+            return $totalText;
+        }
+
+        return _t(
+            ChangeSet::class . '.ITEMS_CHANGES',
+            '{total} (1 change)|{total} ({count} changes)',
+            [
+                'total' => $totalText,
+                'count' => $withChanges,
+            ]
+        );
+    }
+
+    /**
+     * Check whether an item's class opts out of being displayed in campaigns
+     *
+     * @param ChangeSetItem $changeSetItem - the item to check
+     * @return bool
+     */
+    private function isHiddenInCampaigns(ChangeSetItem $changeSetItem): bool
+    {
+        $baseClass = DataObject::getSchema()->baseDataClass($changeSetItem->ObjectClass);
+        return (bool)DataObject::singleton($baseClass)->config()->get('hide_in_campaigns');
+    }
+
+    /**
      * Build item resource from a changesetitem
      *
      * @param ChangeSetItem $changeSetItem
@@ -346,13 +396,12 @@ class CampaignAdmin extends LeftAndMain implements PermissionProvider
      */
     protected function getChangeSetItemResource(ChangeSetItem $changeSetItem)
     {
-        $baseClass = DataObject::getSchema()->baseDataClass($changeSetItem->ObjectClass);
-        $baseSingleton = DataObject::singleton($baseClass);
-
-        // Allow items to opt out of being displayed in changesets
-        if ($baseSingleton->config()->get('hide_in_campaigns')) {
+        if ($this->isHiddenInCampaigns($changeSetItem)) {
             return [];
         }
+
+        $baseClass = DataObject::getSchema()->baseDataClass($changeSetItem->ObjectClass);
+        $baseSingleton = DataObject::singleton($baseClass);
 
         $thumbnailWidth = (int)$this->config()->get('thumbnail_width');
         $thumbnailHeight = (int)$this->config()->get('thumbnail_height');
@@ -409,6 +458,9 @@ class CampaignAdmin extends LeftAndMain implements PermissionProvider
         $referToItems = $changeSetItem->References();
         $referTo = [];
         foreach ($referToItems as $referToItem) {
+            if ($this->isHiddenInCampaigns($referToItem)) {
+                continue;
+            }
             $referTo[] = [
                 'ChangeSetItemID' => $referToItem->ID,
             ];
