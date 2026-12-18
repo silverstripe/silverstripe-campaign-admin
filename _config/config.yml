@@ -11,6 +11,12 @@ SilverStripe\Admin\LeftAndMain:
 
 # Allow users only only have access to the campaign-admin, and not all CMS access
 # i.e. CMS_ACCESS_LeftAndMain, to still be able to manage changesets
-SilverStripe\Versioned\ChangeSet:
+SilverStripe\CampaignAdmin\ChangeSet:
   required_permission:
     - CMS_ACCESS_CampaignAdmin
+
+# Update the ClassName value of existing rows when moving the classes from silverstripe/versioned
+SilverStripe\Dev\Command\DbBuild:
+  classname_value_remapping:
+    SilverStripe\Versioned\ChangeSet: SilverStripe\CampaignAdmin\ChangeSet
+    SilverStripe\Versioned\ChangeSetItem: SilverStripe\CampaignAdmin\ChangeSetItem

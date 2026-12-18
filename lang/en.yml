@@ -36,6 +36,51 @@ en:
     SAVED: Saved
     SAVEDERROR: Error.
     SAVEDUP: Saved.
+  SilverStripe\CampaignAdmin\ChangeSet:
+    EMPTY: Empty
+    ITEMS_CHANGES:
+      one: '{total} (1 change)'
+      other: '{total} ({count} changes)'
+    ITEMS_TOTAL:
+      one: '1 total'
+      other: '{count} total'
+    NAME: Name
+    PLURALNAME: Changesets
+    PLURALS:
+      one: 'A Changeset'
+      other: '{count} Changesets'
+    PUBLISHED_DATE_BY: '{date} by {name}'
+    PUBLISHED_TODAY: 'Today {time}'
+    PUBLISHED_TODAY_BY: 'Today {time} by {name}'
+    PUBLISHER_NAME: 'Published by'
+    PUBLISH_DATE: 'Publish date'
+    SINGULARNAME: Changeset
+    STATE: State
+    STATE_OPEN: Active
+    STATE_PUBLISHED: Published
+    STATE_REVERTED: Reverted
+    db_Description: Description
+    db_IsInferred: 'Is inferred'
+    db_LastSynced: 'Last synced'
+    db_Name: Name
+    db_PublishDate: 'Publish date'
+    db_State: State
+    has_many_Changes: Changes
+    has_one_Owner: Owner
+    has_one_Publisher: Publisher
+  SilverStripe\CampaignAdmin\ChangeSetItem:
+    PLURALNAME: 'Change Set Items'
+    PLURALS:
+      one: 'A Change Set Item'
+      other: '{count} Change Set Items'
+    SINGULARNAME: 'Change Set Item'
+    belongs_many_many_References: References
+    db_Added: Added
+    db_VersionAfter: 'Version after'
+    db_VersionBefore: 'Version before'
+    has_one_ChangeSet: 'Change set'
+    has_one_Object: Object
+    many_many_ReferencedBy: 'Referenced by'
   SilverStripe\CampaignAdmin\Extensions\AddToCampaignExtension:
     ErrorItemPermissionDenied: "You don't have the necessary permissions to modify {ObjectTitle}"
     ErrorNotFound: "That {Type} couldn't be found"

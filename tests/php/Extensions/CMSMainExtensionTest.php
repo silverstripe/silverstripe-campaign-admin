@@ -7,7 +7,7 @@ use SilverStripe\CampaignAdmin\Extensions\CMSMainExtension;
 use SilverStripe\CMS\Controllers\CMSMain;
 use SilverStripe\CMS\Model\SiteTree;
 use SilverStripe\Dev\SapphireTest;
-use SilverStripe\Versioned\ChangeSet;
+use SilverStripe\CampaignAdmin\ChangeSet;
 
 class CMSMainExtensionTest extends SapphireTest
 {

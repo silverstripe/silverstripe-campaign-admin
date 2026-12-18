@@ -27,8 +27,6 @@ use SilverStripe\ORM\Search\SearchContextForm;
 use SilverStripe\Security\PermissionProvider;
 use SilverStripe\Security\Security;
 use SilverStripe\Security\SecurityToken;
-use SilverStripe\Versioned\ChangeSet;
-use SilverStripe\Versioned\ChangeSetItem;
 use SilverStripe\View\Requirements;
 
 /**
@@ -79,7 +77,7 @@ class CampaignAdmin extends LeftAndMain implements PermissionProvider
     private static $show_published = true;
 
     /**
-     * Show inferred changesets (automatically created when you publish a page)
+     * Show inferred changesets. Earlier versions created these automatically when a page was published.
      *
      * Note: Experimental API (will be changed in the near future)
      *
